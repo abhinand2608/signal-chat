@@ -1,0 +1,30 @@
+name: Build Signal fork
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew assemblePlayProdDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8"
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: signal-build-${{ github.run_number }}
+          name: Signal build ${{ github.run_number }}
+          files: app/build/outputs/apk/playProd/debug/*.apk
