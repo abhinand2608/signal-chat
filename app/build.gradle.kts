@@ -251,6 +251,7 @@ android {
   }
 
   defaultConfig {
+    applicationId = "com.chatarchive.signalfork"
     if (currentHotfixVersion >= maxHotfixVersions) {
       throw AssertionError("Hotfix version offset is too large!")
     }
