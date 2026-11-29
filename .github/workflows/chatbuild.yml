@@ -1,6 +1,7 @@
 name: Build Signal fork
 on:
   workflow_dispatch:
+  push:
 permissions:
   contents: write
 jobs:
